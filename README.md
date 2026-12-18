@@ -1,5 +1,7 @@
 # netvulnscan
 
+[![tests](https://github.com/Mohamed-Hussein2/netvulnscan/actions/workflows/tests.yml/badge.svg)](https://github.com/Mohamed-Hussein2/netvulnscan/actions/workflows/tests.yml)
+
 A lightweight network vulnerability scanner written in Python. It finds open TCP ports, identifies the services behind them, flags common misconfigurations and outdated software, and exports a report you can hand to a client or a team.
 
 I built this to practice the workflow behind a basic vulnerability assessment (the same steps I studied for CEH and CCNA): discovery, service enumeration, vulnerability checks, and reporting. It uses only the Python standard library.
