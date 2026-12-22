@@ -15,12 +15,25 @@ from .targets import expand_targets, parse_ports
 BANNER = "netvulnscan {} - only scan systems you own or have written permission to test."
 
 
+def positive(cast):
+    """argparse type: a number of the given kind that is greater than zero."""
+    def parse(text: str):
+        try:
+            value = cast(text)
+        except ValueError:
+            raise argparse.ArgumentTypeError(f"not a number: {text!r}") from None
+        if not 0 < value < float("inf"):
+            raise argparse.ArgumentTypeError(f"must be greater than 0, got {text}")
+        return value
+    return parse
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="netvulnscan", description="TCP port and service vulnerability scanner.")
     p.add_argument("target", help="hostname, IP address or CIDR range (e.g. 192.168.1.0/24)")
     p.add_argument("-p", "--ports", default="top", help="ports: 'top', '22,80' or '1-1024' (default: top)")
-    p.add_argument("-t", "--timeout", type=float, default=1.0, help="connect timeout in seconds")
-    p.add_argument("-w", "--workers", type=int, default=100, help="threads per host")
+    p.add_argument("-t", "--timeout", type=positive(float), default=1.0, help="connect timeout in seconds")
+    p.add_argument("-w", "--workers", type=positive(int), default=100, help="threads per host")
     p.add_argument("-f", "--format", choices=sorted(RENDERERS), default="md", help="report format")
     p.add_argument("-o", "--output", help="write report to this file (default: stdout)")
     p.add_argument("--udp", action="store_true", help="also scan common UDP ports (DNS, NTP, NetBIOS, SNMP, SSDP)")
